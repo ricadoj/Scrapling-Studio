@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scrapling Studio · 采集工作台</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36">
+          <path
+            d="M2 24l16 9 16-9M2 17l16 9 16-9"
+            fill="none"
+            stroke="#61d8c1"
+            stroke-width="3"
+          />
+          <path d="M1 10l17-9 17 9-17 9z" fill="#87f0d3" /></svg
+        >Scrapling <small>STUDIO 1.1.1</small>
+      </div>
+      <nav id="modes"></nav>
+      <div class="row">
+        <button onclick="theme()" title="切换主题">◐</button
+        ><button class="ai" onclick="assist()">✧ 智能助手</button>
+      </div>
+    </header>
+    <div class="shell">
+      <aside id="side"></aside>
+      <main>
+        <div class="between">
+          <div>
+            <h1 id="heading">数据结构探索器</h1>
+            <small id="status">本地工作台 · 正在准备练习页</small>
+          </div>
+          <div class="row">
+            <button onclick="saveProject()">保存项目</button
+            ><button onclick="panel('flow')">采集设置</button
+            ><button class="main" onclick="run()">▷ 开始采集</button>
+          </div>
+        </div>
+        <div class="address row">
+          <button id="back" onclick="travel(-1)" title="后退">←</button
+          ><button id="forward" onclick="travel(1)" title="前进">→</button
+          ><button onclick="reloadPage()" title="重新加载网页">↻</button
+          ><select
+            id="examples"
+            onchange="
+              if (this.value) {
+                $('url').value = this.value;
+                openPage();
+                this.value = '';
+              }
+            "
+          >
+            <option value="">切换练习页</option>
+            <option value="https://studio.example/">山野影集 · 本地</option>
+            <option value="https://studio.example/members">
+              虚构名册 · 本地
+            </option>
+            <option value="https://studio.example/lab">
+              无表头记录 · 本地
+            </option>
+            <option value="https://quotes.toscrape.com/">名言 · 在线</option>
+            <option value="https://books.toscrape.com/">
+              图书 · 在线
+            </option></select
+          ><input
+            id="url"
+            placeholder="输入公开网页地址，按 Enter 开始探索"
+            value="https://studio.example/"
+            onkeydown="if (event.key === 'Enter') openPage();"
+          /><button class="main" onclick="openPage()">探索网页 ↗</button>
+        </div>
+        <div id="entries" hidden></div>
+        <div id="chips" class="row wrap"></div>
+        <div class="grid">
+          <section>
+            <div class="bar">
+              <h2>网页预览</h2>
+              <div class="row">
+                <div id="tools" class="row"></div>
+                <button onclick="loadMore()" title="滚动原网页至底部并重新分析">
+                  加载更多</button
+                ><button onclick="source()">源码</button>
+              </div>
+            </div>
+            <div id="viewport">
+              <div id="canvas">
+                <img draggable="false" id="shot" alt="" />
+                <div id="boxes"></div>
+              </div>
+            </div>
+            <div class="tip" id="hint">正在准备预览…</div>
+          </section>
+          <section>
+            <div class="bar">
+              <div class="row">
+                <h2 id="fieldTitle">动态字段</h2>
+                <span class="pill" id="fieldCount"></span>
+              </div>
+              <button onclick="assist()">✧ 辅助识别</button>
+            </div>
+            <div id="fields"></div>
+          </section>
+        </div>
+        <section class="bottom">
+          <div class="bar">
+            <div class="row">
+              <h2>提取结果</h2>
+              <span class="pill" id="count"></span>
+            </div>
+            <div class="row wrap">
+              <input
+                id="search"
+                placeholder="搜索结果"
+                oninput="render()"
+              /><button onclick="panel('clean')">清洗与筛选</button
+              ><button onclick="panel('download')">下载资源</button
+              ><button class="main" onclick="panel('export')">导出 ↓</button>
+            </div>
+          </div>
+          <div id="table"></div>
+          <div id="pages" class="bar"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="bar">
+        <h2 id="dt"></h2>
+        <button onclick="closeDlg()">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
